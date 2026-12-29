@@ -508,5 +508,14 @@
   margin-top: 12px;
 }
 </style>
+<script>
+document.querySelectorAll('.design-card img').forEach(function(img) {
+  img.style.cursor = 'zoom-in';
+
+  img.addEventListener('click', function() {
+    window.open(img.src, '_blank');
+  });
+});
+</script>
 </body>
 </html>
