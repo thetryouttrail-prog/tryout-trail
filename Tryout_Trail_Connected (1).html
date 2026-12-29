@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tryout Trail | Find Your Next Baseball Opportunity</title>
+<meta name="claude:search" content="Tryout Trail baseball opportunity search page. Visitors filter tryouts, showcases, camps, clinics and teams looking for players by type, state, age group and level. Black, red and white athletic design.">
+<style>
+  :root { --red:#c8102e; --ink:#0b0b0b; --gray:#f4f4f4; --line:#e4e4e4; --head:Oswald,'Arial Narrow','Roboto Condensed',sans-serif-condensed,Arial,sans-serif; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink); background: #fff; line-height: 1.5; }
+  h1, h2 { font-family: var(--head); text-transform: uppercase; line-height: 1.15; margin: 0; }
+  h3 { margin: 0; }
+  a { color: var(--red); }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
+  header { position: sticky; top: 0; z-index: 10; background: var(--ink); border-bottom: 4px solid var(--red); }
+  header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; min-height: 96px; }
+  .logo { display: block; padding: 6px 0; }
+  .logo img { display: block; height: 84px; width: auto; }
+  nav { display: flex; gap: 26px; }
+  nav a { color: #fff; text-decoration: none; font-size: 14px; font-weight: bold; padding: 8px 0; border-bottom: 2px solid transparent; }
+  nav a:hover { border-color: var(--red); }
+  #menu { display: none; min-height: 44px; min-width: 64px; background: none; color: #fff; border: 1px solid #555; border-radius: 4px; padding: 8px 12px; font-weight: bold; cursor: pointer; }
+
+  .hero { position: relative; overflow: hidden; background: var(--ink); color: #fff; padding: 76px 0 84px; }
+  .hero .wrap { position: relative; z-index: 1; }
+  .hero h1 { font-size: clamp(34px, 6vw, 62px); max-width: 700px; }
+  .hero p { max-width: 570px; font-size: 17px; color: #ddd; margin: 18px 0 30px; }
+  .hero svg { position: absolute; right: 0; top: 0; height: 100%; width: 46%; }
+
+  .btn { display: inline-block; text-align: center; border: 2px solid var(--red); background: var(--red); color: #fff; font-family: var(--head); font-size: 15px; letter-spacing: .05em; text-transform: uppercase; text-decoration: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; }
+  a.btn:hover, button.btn:hover { background: #9e0c24; border-color: #9e0c24; }
+  .btn.ghost { background: transparent; color: #fff; border-color: #777; }
+  button.btn.ghost:hover { background: #222; border-color: #fff; }
+
+  section { padding: 56px 0; scroll-margin-top: 100px; }
+  section h2 { font-size: clamp(27px, 4vw, 36px); margin-bottom: 8px; }
+  .lead { color: #555; margin: 0 0 26px; max-width: 680px; }
+  #opportunities { background: var(--gray); }
+
+  .filters { background: var(--ink); border-bottom: 5px solid var(--red); border-radius: 10px; padding: 20px; display: grid; gap: 14px; grid-template-columns: repeat(4, 1fr); }
+  .filters label { display: block; color: #fff; font-size: 11px; font-weight: bold; letter-spacing: .09em; text-transform: uppercase; }
+  .filters select, .filters input { display: block; width: 100%; margin-top: 6px; height: 44px; padding: 0 10px; border: 0; border-radius: 5px; background: #fff; color: var(--ink); font-size: 15px; }
+  .filters .wide { grid-column: span 2; }
+  .actions { grid-column: 3 / -1; display: flex; gap: 10px; }
+  .actions .btn { flex: 1; height: 44px; padding: 0 12px; }
+
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin: 20px 2px 16px; }
+  #count { font-weight: bold; }
+  .testflag { background: #fff3cd; border: 1px solid #b58900; border-radius: 5px; padding: 6px 10px; font-size: 13px; font-weight: bold; }
+  .herobtns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .city { font-size: 14px; }
+  .empty .btn { margin-top: 14px; }
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+  .card { background: #fff; border: 1px solid var(--line); border-top: 6px solid var(--red); border-radius: 12px; padding: 18px 20px 20px; display: flex; flex-direction: column; box-shadow: 0 4px 14px rgba(0,0,0,.06); overflow-wrap: anywhere; }
+  .sample { align-self: flex-start; margin-bottom: 10px; border: 1.5px dashed var(--red); color: var(--red); background: #fff5f6; font-size: 11px; font-weight: bold; letter-spacing: .1em; text-transform: uppercase; padding: 3px 9px; border-radius: 4px; }
+  .card h3.type { font-family: var(--head); font-size: 21px; text-transform: uppercase; line-height: 1.2; }
+  .rule { width: 44px; height: 4px; background: var(--red); margin: 10px 0 12px; }
+  .title { font-weight: bold; font-size: 17px; }
+  .org { color: #555; font-size: 14px; margin-bottom: 14px; }
+  dl { display: grid; grid-template-columns: 1fr 1fr; margin: 0; border-top: 1px solid var(--line); }
+  dl > div { padding: 10px 10px 10px 0; border-bottom: 1px solid var(--line); }
+  dl > div:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--line); }
+  dt { color: var(--red); font-size: 10.5px; font-weight: bold; letter-spacing: .1em; text-transform: uppercase; }
+  dd { margin: 3px 0 0; font-size: 15px; font-weight: bold; }
+  .extra { font-size: 13px; color: #555; margin: 12px 0 0; }
+  .details { font-size: 13.5px; margin: 8px 0 0; }
+  .foot { margin-top: auto; padding-top: 18px; }
+  .foot .btn { display: block; }
+  .verified { font-size: 11px; color: #666; text-align: center; margin-top: 8px; }
+  .empty { grid-column: 1 / -1; background: #fff; border: 2px dashed #ccc; border-radius: 12px; padding: 40px 20px; text-align: center; }
+  .empty h3 { font-family: var(--head); text-transform: uppercase; font-size: 22px; margin-bottom: 6px; }
+
+  .cta { background: var(--ink); color: #fff; }
+  .cta .lead { color: #ccc; }
+  .note { margin: 14px 0 0; font-size: 14px; color: #ffb3be; }
+  .cols { display: grid; gap: 20px; grid-template-columns: repeat(3, 1fr); }
+  .cols > div { border-top: 4px solid var(--red); background: var(--gray); border-radius: 8px; padding: 20px; font-size: 14px; }
+  .cols h3 { font-family: var(--head); text-transform: uppercase; font-size: 18px; margin-bottom: 6px; }
+  footer { background: var(--ink); color: #bbb; border-top: 4px solid var(--red); padding: 28px 0; font-size: 13px; text-align: center; }
+  footer strong { color: #fff; }
+
+  body.embed header, body.embed .hero, body.embed .cta, body.embed #about, body.embed footer, body.embed .intro { display: none; }
+  body.embed section { padding: 12px 0; }
+
+  @media (max-width: 900px) {
+    .filters { grid-template-columns: 1fr 1fr; }
+    .actions { grid-column: 1 / -1; }
+    .cols { grid-template-columns: 1fr; }
+    .hero svg { opacity: .3; }
+  }
+  @media (max-width: 760px) {
+    .logo img { height: 64px; }
+    header .wrap { min-height: 76px; }
+    section { scroll-margin-top: 80px; }
+    .logo img { height: 64px; }
+    header .wrap { min-height: 76px; }
+    section { scroll-margin-top: 80px; }
+    #menu { display: block; }
+    nav { display: none; width: 100%; flex-direction: column; gap: 0; padding-bottom: 10px; }
+    nav.open { display: flex; }
+    nav a { padding: 12px 0; border-top: 1px solid #2a2a2a; }
+    .hero { padding: 52px 0 60px; }
+    .hero svg { display: none; }
+  }
+  @media (max-width: 520px) {
+    .filters { grid-template-columns: 1fr; padding: 16px; }
+    .filters .wide, .actions { grid-column: auto; }
+    .hero .btn, .cta .btn { display: block; }
+    .actions { flex-direction: column; }
+    .actions .btn { flex: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#home"><img src="data:image/png;base64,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" alt="Tryout Trail" width="257" height="240"></a>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="#home">Home</a>
+      <a href="#opportunities">Baseball Opportunities</a>
+      <a href="#list">List an Opportunity</a>
+      <a href="#about">About Us</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero" id="home">
+  <svg viewBox="0 0 500 420" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#3a3a3a" stroke-width="3"><path d="M250 390L130 270L250 150L370 270Z"/><path d="M250 390L0 140M250 390L500 140M20 170Q250-50 480 170"/></g>
+    <path d="M420 0h55L370 420h-55z" fill="#c8102e"/><path d="M488 0h18L401 420h-18z" fill="#6e091a"/>
+    <path d="M90 360Q180 120 320 110" fill="none" stroke="#c8102e" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 20"/>
+    <circle cx="365" cy="105" r="48" fill="#fff"/><g fill="none" stroke="#c8102e" stroke-width="3" stroke-dasharray="7 2"><path d="M338 66c20 22 20 56 0 78M392 66c-20 22-20 56 0 78"/></g>
+  </svg>
+  <div class="wrap">
+    <h1>Find your next baseball opportunity.</h1>
+    <p>Discover baseball tryouts, showcases, camps, clinics, and teams looking for players. Find opportunities by age group, location, and baseball level.</p>
+    <div class="herobtns"><a class="btn" href="#opportunities">Explore Opportunities</a>
+    <a class="btn ghost formlink" href="#list">List an Opportunity</a></div>
+  </div>
+</div>
+
+<section id="opportunities">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Baseball Opportunities</h2>
+      <p class="lead">Choose your filters, then search. Always confirm details with the organizer before you register or travel.</p>
+    </div>
+    <form class="filters" id="filters" role="search">
+      <label>Opportunity type<select id="type"><option value="">All Types</option></select></label>
+      <label>State<select id="state"><option value="">All States</option></select></label>
+      <label>Age group<select id="age"><option value="">All Ages</option></select></label>
+      <label>Baseball level<select id="level"><option value="">All Levels</option></select></label>
+      <label class="wide">Organization search<input id="org" type="search" placeholder="Team or organization name" autocomplete="off"></label>
+      <label class="wide">Keyword search<input id="q" type="search" placeholder="City, title, or other words" autocomplete="off"></label>
+      <div class="actions">
+        <button class="btn" type="submit">Search</button>
+        <button class="btn ghost" type="button" id="clear">Clear Filters</button>
+      </div>
+    </form>
+    <div class="bar">
+      <span id="count" role="status">Loading opportunities...</span>
+      <noscript>JavaScript is required to view listings.</noscript>
+      <span class="testflag" id="testflag" hidden>TEST MODE: sample cards only, not real listings</span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="cta" id="list">
+  <div class="wrap">
+    <h2>List an Opportunity</h2>
+    <p class="lead">Teams, leagues, schools, and event organizers can submit tryouts, showcases, camps, clinics, and open roster spots. Every submission is reviewed before it is published.</p>
+    <a class="btn formlink" id="submit" href="#list">Submit Your Opportunity</a>
+    <p class="note" id="formNote" role="status" hidden>The submission form is not connected yet. Please check back soon.</p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About Us</h2>
+    <p class="lead">Tryout Trail helps baseball players and families find opportunities in one convenient place, and helps teams and organizers reach the players they are looking for.</p>
+    <div class="cols">
+      <div><h3>Reviewed listings</h3>Organizations submit opportunities, and each one is reviewed before publishing. A listing is not an endorsement, and details can change.</div>
+      <div><h3>Family safety</h3>A parent or guardian should handle contact and registration for minors. Be cautious of requests for gift cards or wire transfers.</div>
+      <div><h3>No guarantees</h3>We do not run the listed events. No listing can guarantee a roster spot, playing time, or a scholarship.</div>
+    </div>
+    <p id="contact" hidden>Questions or a problem with a listing? Email <a id="email"></a></p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><strong>TRYOUT TRAIL</strong> | Find your next baseball opportunity.</div></footer>
+
+<script>
+  // =====================  YOUR SETTINGS  =====================
+  var API_URL = 'https://script.google.com/macros/s/AKfycbylGsoDhs7QBLzS-R9NFZq7QvgRj4oCEN0Ton0IGceMoM6oIc3bjU8QF8GxjXN1WU8V/exec';   // ends in /exec
+  var FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSd6foaa33H4WmjBVoQ8_o_-wkDTduAnr32wwlSnjT6q3wlbbw/viewform?usp=header';
+  var CONTACT_EMAIL = '';     // optional public email shown under About Us
+  var SAMPLE_MODE = false;    // keep false on the live site. true = private design testing only
+  var ONLY_TYPES = [];        // optional: limit this copy to some types, e.g. ['Showcase']
+  var FINDER_ONLY = false;    // optional: true shows just the search, without header or footer
+  // ===========================================================
+
+  var TYPES = ['Travel Baseball Tryout', 'Youth Baseball Tryout', 'High School Baseball', 'Showcase',
+    'Baseball Camp', 'Baseball Clinic', 'Team Looking for Players', 'Other'];
+  var STATES = 'AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
+  var AGES = ['8U', '9U', '10U', '11U', '12U', '13U', '14U', '15U', '16U', '17U', '18U', 'College', 'Other'];
+  var LEVELS = ['Recreational', 'Little League', 'Travel Baseball', 'Club Baseball', 'High School', 'Showcase', 'College', 'Other'];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var all = [];
+  var state = 'loading';   // loading | ready | error
+  var problem = '';
+  var requests = 0;
+
+  if (FINDER_ONLY) document.body.className = 'embed';
+  [['type', ONLY_TYPES.length ? ONLY_TYPES : TYPES], ['state', STATES], ['age', AGES], ['level', LEVELS]].forEach(function (f) {
+    f[1].forEach(function (v) { $(f[0]).add(new Option(v, v)); });
+  });
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+  function external(a, url) { a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+
+  // Accepts full links and plain "www.site.com" entries. Anything else gets no button.
+  function webLink(text) {
+    var t = String(text || '').trim();
+    if (/^https?:\/\/[^\s]+\.[^\s]+$/i.test(t)) return t;
+    if (/^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}(\/[^\s]*)?$/i.test(t)) return 'https://' + t;
+    return '';
+  }
+
+  // Shows only the information the spreadsheet actually has.
+  function card(x) {
+    var c = el('article', 'card');
+    if (x.sample) c.appendChild(el('span', 'sample', 'Sample listing'));
+    if (x.type) c.appendChild(el('h3', 'type', x.type));
+    c.appendChild(el('div', 'rule'));
+    if (x.title) c.appendChild(el('div', 'title', x.title));
+    if (x.organization) c.appendChild(el('div', 'org', x.organization));
+    var time = [x.startTime, x.endTime].filter(Boolean).join(' to ');
+    if (!x.startTime && x.endTime) time = 'Ends ' + x.endTime;
+    var dl = el('dl');
+    [['Location', [x.city, x.state].filter(Boolean).join(', ')], ['Age group', x.ages],
+     ['Event date', x.date], ['Time', time], ['Registration fee', x.fee],
+     ['Register by', x.deadline], ['Level', x.level]].forEach(function (p) {
+      if (!p[1]) return;
+      var cell = el('div');
+      cell.appendChild(el('dt', '', p[0]));
+      cell.appendChild(el('dd', '', p[1]));
+      dl.appendChild(cell);
+    });
+    c.appendChild(dl);
+    if (x.info) c.appendChild(el('p', 'details', x.info));
+    var foot = el('div', 'foot');
+    var url = webLink(x.link);
+    if (url) {
+      var a = el('a', 'btn', 'Register or View Opportunity');
+      external(a, url);
+      foot.appendChild(a);
+    }
+    if (x.verified) foot.appendChild(el('div', 'verified', 'Listing details last checked ' + x.verified));
+    c.appendChild(foot);
+    return c;
+  }
+
+  // Every age group one listing accepts: "12U, 13U", "12u/13u", "12U and 13U", "12U-14U".
+  function agesFor(text) {
+    var t = String(text || '').toUpperCase();
+    t = t.replace(/\b(\d{1,2})\s*U?\s*(?:-|–|—|TO)\s*(\d{1,2})\s*U\b/g, function (m, from, to) {
+      var out = [];
+      for (var n = Number(from); n <= Number(to) && n <= 18; n++) out.push(n + 'U');
+      return out.join(', ');
+    });
+    var list = (t.match(/\b\d{1,2}\s*U?\b/g) || []).map(function (a) { return parseInt(a, 10) + 'U'; });
+    if (/\bCOLLEGE\b/.test(t)) list.push('COLLEGE');
+    if (/\bOTHER\b/.test(t)) list.push('OTHER');
+    return list;
+  }
+
+  function matches(x) {
+    var type = $('type').value, st = $('state').value, age = $('age').value, level = $('level').value;
+    var org = $('org').value.trim().toLowerCase();
+    var words = $('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    var levels = String(x.level || '').split(',').map(function (l) { return l.trim(); });
+    var text = [x.type, x.title, x.organization, x.city, x.state, x.ages, x.level, x.info].join(' ').toLowerCase();
+    return (!ONLY_TYPES.length || ONLY_TYPES.indexOf(x.type) > -1) &&
+      (!type || x.type === type) &&
+      (!st || x.state === st) &&
+      (!age || agesFor(x.ages).indexOf(age.toUpperCase()) > -1) &&
+      (!level || levels.indexOf(level) > -1 || levels.indexOf('All Levels') > -1) &&
+      (!org || String(x.organization || '').toLowerCase().indexOf(org) > -1) &&
+      words.every(function (w) { return text.indexOf(w) > -1; });
+  }
+
+  function message(title, body, retry) {
+    var box = el('div', 'empty');
+    box.appendChild(el('h3', '', title));
+    box.appendChild(el('div', '', body));
+    if (retry) {
+      var b = el('button', 'btn', 'Try Again');
+      b.type = 'button';
+      b.onclick = load;
+      box.appendChild(b);
+    }
+    $('grid').appendChild(box);
+  }
+
+  function render() {
+    $('grid').textContent = '';
+    if (state === 'loading') { $('count').textContent = 'Loading opportunities...'; return; }
+    if (state === 'error') {
+      $('count').textContent = 'Listings unavailable';
+      message('We could not load listings', problem, true);
+      return;
+    }
+    var total = all.filter(function (x) { return !ONLY_TYPES.length || ONLY_TYPES.indexOf(x.type) > -1; }).length;
+    var found = all.filter(matches);
+    var word = total === 1 ? ' approved opportunity' : ' approved opportunities';
+    $('count').textContent = found.length === total ? total + word : found.length + ' of ' + total + word + ' shown';
+    found.forEach(function (x) { $('grid').appendChild(card(x)); });
+    if (!total) message('No opportunities posted yet', 'New listings appear here once they are approved. Organizations can submit one under List an Opportunity.');
+    else if (!found.length) message('No matches for this search', 'Try a different filter, or choose Clear Filters.');
+  }
+
+  // JSONP: loads the feed as a script, which works inside a Google Sites embed.
+  function load() {
+    state = 'loading';
+    render();
+    if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(API_URL)) {
+      state = 'error';
+      problem = 'The listing database is not connected yet.';
+      render();
+      return;
+    }
+    var name = 'ttFeed' + Date.now() + '_' + (++requests);
+    var done = false;
+    var script = document.createElement('script');
+    var timer = setTimeout(function () { finish(null); }, 20000);
+    function finish(data) {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      window[name] = function () {};  // a late reply does nothing
+      script.remove();
+      if (data && data.ok && Array.isArray(data.listings)) {
+        all = data.listings;
+        state = 'ready';
+      } else {
+        state = 'error';
+        problem = data && data.code === 'setup' ? 'The listing database is still being set up.'
+          : 'Please check your connection and try again.';
+      }
+      render();
+    }
+    window[name] = finish;
+    script.onerror = function () { finish(null); };
+    script.onload = function () { setTimeout(function () { finish(null); }, 0); };
+    script.src = API_URL + '?callback=' + name + '&t=' + Date.now();
+    document.head.appendChild(script);
+  }
+
+  // Sample data exists only for design testing and is never mixed with real listings.
+  function samples() {
+    return [['Travel Baseball Tryout', 'TX', '12U, 13U'], ['Showcase', 'MN', '16U, 17U']].map(function (r) {
+      return { sample: true, type: r[0], state: r[1], ages: r[2], title: 'SAMPLE (not a real listing)',
+        organization: 'SAMPLE organization' };
+    });
+  }
+
+  $('filters').onsubmit = function (e) {
+    e.preventDefault();
+    render();
+    $('count').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+  ['type', 'state', 'age', 'level'].forEach(function (id) { $(id).onchange = render; });
+  $('org').oninput = $('q').oninput = render;
+  $('clear').onclick = function () { $('filters').reset(); render(); };
+
+  function closeMenu() {
+    $('nav').className = '';
+    $('menu').setAttribute('aria-expanded', 'false');
+  }
+  function goTo(id) {
+    $(id).scrollIntoView({ behavior: 'smooth' });
+    closeMenu();
+  }
+  // Scripted in-page navigation keeps visitors inside the embed.
+  Array.prototype.forEach.call(document.querySelectorAll('a[href^="#"]'), function (a) {
+    var id = a.getAttribute('href').slice(1);
+    a.addEventListener('click', function (e) {
+      if (a.getAttribute('href').charAt(0) !== '#') return;   // now points to the form
+      e.preventDefault();
+      goTo(id);
+      if (a.className.indexOf('formlink') > -1) $('formNote').hidden = false;
+    });
+  });
+  $('menu').onclick = function () {
+    var open = $('nav').className !== 'open';
+    $('nav').className = open ? 'open' : '';
+    this.setAttribute('aria-expanded', String(open));
+  };
+
+  if (/^https:\/\//.test(FORM_URL)) {
+    Array.prototype.forEach.call(document.querySelectorAll('.formlink'), function (a) { external(a, FORM_URL); });
+  }
+  if (CONTACT_EMAIL) {
+    $('email').href = 'mailto:' + CONTACT_EMAIL;
+    $('email').textContent = CONTACT_EMAIL;
+    $('contact').hidden = false;
+  }
+
+  if (SAMPLE_MODE) {
+    $('testflag').hidden = false;
+    all = samples();
+    state = 'ready';
+    render();
+  } else {
+    load();
+  }
+</script>
+</body>
+</html>
